@@ -16,3 +16,13 @@ Spree::Core::Engine.load_seed if defined?(Spree::Core)
 %w[admin customer_service].each do |role_name|
   Spree::Role.where(name: role_name).first_or_create!
 end
+
+# Ensure the default store has a publishable API key (pk_*) for the headless
+# Next.js storefront (SPREE_PUBLISHABLE_KEY). Print it with:
+#   bin/rails storefront:publishable_key
+if (store = Spree::Store.default) && store.persisted?
+  store.api_keys.active.publishable.first_or_create!(
+    key_type: 'publishable',
+    name: 'Headless Storefront'
+  )
+end
