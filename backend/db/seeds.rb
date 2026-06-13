@@ -25,4 +25,20 @@ if (store = Spree::Store.default) && store.persisted?
     key_type: 'publishable',
     name: 'Headless Storefront'
   )
+
+  # Auto-provision the Razorpay payment method when credentials are present
+  # (dev/docker). In production, create it from the admin instead. The storefront
+  # checkout renders the Razorpay option for any active Spree::PaymentMethod::Razorpay.
+  if ENV['RAZORPAY_KEY_ID'].present? && ENV['RAZORPAY_KEY_SECRET'].present?
+    razorpay = Spree::PaymentMethod::Razorpay.where(name: 'Razorpay').first_or_initialize
+    razorpay.update!(
+      description: 'Pay securely with Razorpay (UPI, cards, netbanking, wallets)',
+      active: true,
+      display_on: 'both',
+      preferred_key_id: ENV['RAZORPAY_KEY_ID'],
+      preferred_key_secret: ENV['RAZORPAY_KEY_SECRET'],
+      preferred_webhook_secret: ENV.fetch('RAZORPAY_WEBHOOK_SECRET', '')
+    )
+    razorpay.stores << store unless razorpay.stores.include?(store)
+  end
 end
