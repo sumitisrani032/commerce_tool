@@ -478,12 +478,12 @@ GEM
     sentry-sidekiq (6.6.2)
       sentry-ruby (~> 6.6.2)
       sidekiq (>= 5.0)
-    sidekiq (7.3.9)
-      base64
-      connection_pool (>= 2.3.0)
-      logger
-      rack (>= 2.2.4)
-      redis-client (>= 0.22.2)
+    sidekiq (8.1.6)
+      connection_pool (>= 3.0.0)
+      json (>= 2.16.0)
+      logger (>= 1.7.0)
+      rack (>= 3.2.0)
+      redis-client (>= 0.29.0)
     spree (5.4.3)
       spree_api (= 5.4.3)
       spree_core (= 5.4.3)
@@ -693,7 +693,7 @@ DEPENDENCIES
   sentry-rails
   sentry-ruby
   sentry-sidekiq
-  sidekiq (~> 7.3)
+  sidekiq (~> 8.1)
   spree (~> 5.4)
   spree_admin (~> 5.4)
   spree_emails (~> 5.4)

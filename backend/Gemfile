@@ -38,7 +38,7 @@ gem "razorpay", "~> 3.2"           # Razorpay SDK for the custom Razorpay paymen
 gem "devise", "~> 4.9"
 
 # ---- Background processing ----
-gem "sidekiq", "~> 7.3"            # Async jobs backed by Redis (emails, reports, sync)
+gem "sidekiq", "~> 8.1"            # Async jobs backed by Redis (emails, reports, sync)
 
 # ---- Observability, security & operability ----
 gem "lograge"                      # Structured single-line request logs (JSON in prod)
