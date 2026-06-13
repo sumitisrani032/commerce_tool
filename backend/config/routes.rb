@@ -10,15 +10,15 @@ Rails.application.routes.draw do
   # new_user_session route name). The admin session/password controllers shipped
   # by spree_admin are only needed when admin uses a distinct user class.
   Spree::Core::Engine.add_routes do
-    scope '(:locale)', locale: /#{Spree.available_locales.join('|')}/, defaults: { locale: nil } do
+    scope "(:locale)", locale: /#{Spree.available_locales.join('|')}/, defaults: { locale: nil } do
       devise_for(
         Spree.user_class.model_name.singular_route_key,
         class_name: Spree.user_class.to_s,
         path: :user,
         controllers: {
-          sessions: 'spree/user_sessions',
-          passwords: 'spree/user_passwords',
-          registrations: 'spree/user_registrations'
+          sessions: "spree/user_sessions",
+          passwords: "spree/user_passwords",
+          registrations: "spree/user_registrations"
         },
         router_name: :spree
       )
@@ -26,16 +26,16 @@ Rails.application.routes.draw do
   end
   # Custom Razorpay endpoints, added into Spree's v3 Storefront API namespace.
   Spree::Core::Engine.add_routes do
-    namespace :api, defaults: { format: 'json' } do
+    namespace :api, defaults: { format: "json" } do
       namespace :v3 do
         namespace :store do
           resources :carts, only: [] do
             member do
-              post 'razorpay/order',   to: 'carts/razorpay#create_order'
-              post 'razorpay/confirm', to: 'carts/razorpay#confirm'
+              post "razorpay/order",   to: "carts/razorpay#create_order"
+              post "razorpay/confirm", to: "carts/razorpay#confirm"
             end
           end
-          post 'razorpay/webhook', to: 'razorpay_webhooks#create'
+          post "razorpay/webhook", to: "razorpay_webhooks#create"
         end
       end
     end
@@ -49,7 +49,7 @@ Rails.application.routes.draw do
   #
   # We ask that you don't use the :as option here, as Spree relies on it being
   # the default of "spree".
-  mount Spree::Core::Engine, at: '/'
+  mount Spree::Core::Engine, at: "/"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Liveness: 200 if the app booted with no exceptions. Readiness/deep check

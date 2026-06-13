@@ -29,7 +29,7 @@ module CommerceTool
     config.middleware.use Rack::Attack
 
     # Generate/propagate a request id for log + Sentry correlation.
-    config.log_tags = [:request_id]
+    config.log_tags = [ :request_id ]
 
     # Configuration for the application, engines, and railties goes here.
     #

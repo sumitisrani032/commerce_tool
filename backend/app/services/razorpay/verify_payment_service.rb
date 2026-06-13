@@ -19,7 +19,7 @@ module Razorpay
     end
 
     def call
-      return failure('missing order or payment method') if @order.nil? || @payment_method.nil?
+      return failure("missing order or payment method") if @order.nil? || @payment_method.nil?
       return success(payment: existing_payment, idempotent: true) if existing_payment
 
       verify_signature!
@@ -30,7 +30,7 @@ module Razorpay
           payment_method: @payment_method,
           amount: @order.outstanding_balance,
           response_code: @razorpay_payment_id,
-          state: 'checkout'
+          state: "checkout"
         )
         # Drives payment_method#purchase -> marks payment completed + updates
         # the order's payment_state (funds already captured at Razorpay).
@@ -40,7 +40,7 @@ module Razorpay
 
       success(payment: payment)
     rescue SecurityError
-      failure('signature verification failed')
+      failure("signature verification failed")
     rescue StandardError => e
       failure(e.message)
     end

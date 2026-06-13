@@ -1,0 +1,6 @@
+---
+# Skip the informational end-of-life check: Rails 7.2.x is the pinned, supported
+# version for this project (EOL 2026-08-09 is tracked separately as an upgrade
+# task, not a code vulnerability). All other checks remain enabled.
+:skip_checks:
+  - CheckEOLRails

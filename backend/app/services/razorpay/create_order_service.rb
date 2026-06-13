@@ -12,8 +12,8 @@ module Razorpay
     end
 
     def call
-      return failure('missing order or payment method') if @order.nil? || @payment_method.nil?
-      return failure('order has no outstanding balance') if @order.outstanding_balance <= 0
+      return failure("missing order or payment method") if @order.nil? || @payment_method.nil?
+      return failure("order has no outstanding balance") if @order.outstanding_balance <= 0
 
       rzp_order = @payment_method.client::Order.create(
         amount: subunit_amount,
@@ -23,7 +23,7 @@ module Razorpay
       )
 
       # Persist the linkage for the confirm step + webhook reconciliation.
-      @order.update!(metadata: @order.metadata.to_h.merge('razorpay_order_id' => rzp_order.id))
+      @order.update!(metadata: @order.metadata.to_h.merge("razorpay_order_id" => rzp_order.id))
 
       success(
         razorpay_order_id: rzp_order.id,

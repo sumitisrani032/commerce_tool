@@ -92,8 +92,8 @@ Rails.application.config.after_initialize do
   # Role-based permissions
   # Configure which permission sets are assigned to each role
   # More on permission sets: https://spreecommerce.org/docs/developer/customization/permissions
-  Spree.permissions.assign(:default, [Spree::PermissionSets::DefaultCustomer])
-  Spree.permissions.assign(:admin, [Spree::PermissionSets::SuperUser])
+  Spree.permissions.assign(:default, [ Spree::PermissionSets::DefaultCustomer ])
+  Spree.permissions.assign(:admin, [ Spree::PermissionSets::SuperUser ])
 
   # Customer-service role (RBAC): can view the dashboard, manage orders, and
   # look up customers/products — but cannot change config, promotions, or roles.

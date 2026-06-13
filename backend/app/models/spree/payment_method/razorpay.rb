@@ -48,13 +48,13 @@ module Spree
     # Funds are captured during the storefront confirm step, so by the time
     # Spree drives purchase!/capture! we just acknowledge success.
     def purchase(_amount_in_cents, _source, gateway_options)
-      Spree::PaymentResponse.new(true, 'Razorpay payment captured', {},
+      Spree::PaymentResponse.new(true, "Razorpay payment captured", {},
                                  authorization: gateway_options[:order_id])
     end
     alias_method :capture, :purchase
 
     def authorize(_amount_in_cents, _source, gateway_options)
-      Spree::PaymentResponse.new(true, 'Razorpay payment authorized', {},
+      Spree::PaymentResponse.new(true, "Razorpay payment authorized", {},
                                  authorization: gateway_options[:order_id])
     end
 
@@ -63,7 +63,7 @@ module Spree
     end
 
     def can_void?(payment)
-      payment.state != 'void'
+      payment.state != "void"
     end
 
     # Full refund. response_code carries the razorpay_payment_id.
@@ -81,7 +81,7 @@ module Spree
     def refund(razorpay_payment_id, amount_in_cents)
       opts = amount_in_cents ? { amount: amount_in_cents.to_i } : {}
       refund = client::Payment.fetch(razorpay_payment_id).refund(opts)
-      Spree::PaymentResponse.new(true, 'Razorpay refund issued', { id: refund.id }, authorization: refund.id)
+      Spree::PaymentResponse.new(true, "Razorpay refund issued", { id: refund.id }, authorization: refund.id)
     rescue StandardError => e
       Spree::PaymentResponse.new(false, "Razorpay refund failed: #{e.message}", {})
     end

@@ -37,7 +37,7 @@ class Rack::Attack
       "Content-Type" => "application/json",
       "Retry-After" => retry_after
     }
-    [429, headers, [{ error: "Too many requests. Retry later." }.to_json]]
+    [ 429, headers, [ { error: "Too many requests. Retry later." }.to_json ] ]
   end
 end
 

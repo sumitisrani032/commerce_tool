@@ -45,8 +45,8 @@ module Spree
 
             def razorpay_method
               @razorpay_method ||=
-                current_store.payment_methods.active.find_by(type: 'Spree::PaymentMethod::Razorpay') ||
-                (raise ActiveRecord::RecordNotFound, 'Razorpay payment method not configured')
+                current_store.payment_methods.active.find_by(type: "Spree::PaymentMethod::Razorpay") ||
+                (raise ActiveRecord::RecordNotFound, "Razorpay payment method not configured")
             end
           end
         end
