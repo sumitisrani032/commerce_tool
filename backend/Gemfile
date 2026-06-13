@@ -17,14 +17,18 @@ gem "turbo-rails"
 gem "stimulus-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
-# Use Redis adapter to run Action Cable in production
-# gem "redis", ">= 4.0.1"
+# Redis: shared connection used by the cache store, Action Cable and Sidekiq.
+gem "redis", ">= 4.0.1"
 
-# Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
-# gem "kredis"
+# ---- Spree Commerce 5 (engine + storefront + admin + transactional emails) ----
+gem "spree", "~> 5.4"
+gem "spree_storefront", "~> 5.4"   # Hotwire/Tailwind server-rendered storefront
+gem "spree_admin", "~> 5.4"        # Admin dashboard
+gem "spree_emails", "~> 5.4"       # Transactional emails (order confirmation, etc.)
+gem "spree_auth_devise", "~> 4.6"  # Devise-based authentication for users & admins
 
-# Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
-# gem "bcrypt", "~> 3.1.7"
+# ---- Background processing ----
+gem "sidekiq", "~> 7.3"            # Async jobs backed by Redis (emails, reports, sync)
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
@@ -32,8 +36,8 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 
-# Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-# gem "image_processing", "~> 1.2"
+# Active Storage variants — Spree uses this for product image processing (libvips).
+gem "image_processing", "~> 1.2"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
