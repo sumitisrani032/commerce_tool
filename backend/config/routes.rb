@@ -24,6 +24,23 @@ Rails.application.routes.draw do
       )
     end
   end
+  # Custom Razorpay endpoints, added into Spree's v3 Storefront API namespace.
+  Spree::Core::Engine.add_routes do
+    namespace :api, defaults: { format: 'json' } do
+      namespace :v3 do
+        namespace :store do
+          resources :carts, only: [] do
+            member do
+              post 'razorpay/order',   to: 'carts/razorpay#create_order'
+              post 'razorpay/confirm', to: 'carts/razorpay#confirm'
+            end
+          end
+          post 'razorpay/webhook', to: 'razorpay_webhooks#create'
+        end
+      end
+    end
+  end
+
   # This line mounts Spree's routes at the root of your application.
   # This means, any requests to URLs such as /products, will go to
   # Spree::ProductsController.

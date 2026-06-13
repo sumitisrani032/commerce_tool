@@ -60,6 +60,10 @@ end
 # uncomment lines below to add your own custom business logic
 # such as promotions, shipping methods, etc
 Rails.application.config.after_initialize do
+  # Register the custom Razorpay payment method so it appears in the admin
+  # ("New Payment Method" type dropdown). Stripe is registered by spree_stripe.
+  Rails.application.config.spree.payment_methods << Spree::PaymentMethod::Razorpay
+
   # Payment methods and shipping calculators
   # Spree.payment_methods << Spree::PaymentMethods::VerySafeAndReliablePaymentMethod
   # Spree.calculators.shipping_methods << Spree::ShippingMethods::SuperExpensiveNotVeryFastShipping
