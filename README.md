@@ -1,24 +1,27 @@
 # Commerce Tool — Production-Ready E-Commerce Platform
 
-A modern, scalable, secure e-commerce platform built on **Spree Commerce 5** with the
-official Spree Storefront (Hotwire + Tailwind), engineered for production and designed to
-be extended with AI-powered features later.
+A modern, scalable, secure **headless** e-commerce platform: a Rails + Spree Commerce 5.4
+backend (Storefront API v3 + Admin) and a separate Next.js storefront, engineered for
+production and designed to be extended with AI-powered features later.
 
 ## Monorepo layout
 
 ```
 commerce_tool/
-├── backend/            # Rails 7.2.3 + Ruby 3.4.8 + Spree 5 (storefront + admin + API)
-├── docs/               # Architecture, ERD, deployment, security & performance docs
-├── docker-compose.yml  # Local dev stack: web, sidekiq, postgres, redis
+├── backend/            # Rails 7.2.3 + Ruby 3.4.8 + Spree 5.4 (Storefront API v3 + Admin)
+├── frontend/           # Next.js 16 + React 19 + TypeScript + Tailwind 4 storefront
+├── docs/               # Architecture, ERD, auth, deployment, security & performance
+├── docker-compose.yml  # Local stack: postgres, redis, web, sidekiq, storefront
 ├── .github/            # CI/CD (GitHub Actions) + Dependabot
 └── README.md
 ```
 
-> **Architecture choice:** Spree 5 ships a first-class Rails storefront (Hotwire/Turbo +
-> Tailwind) rendered server-side. We use it directly rather than a separate headless
-> Next.js app — fewer moving parts, full SSR/SEO out of the box, and the JSON Storefront
-> API v2 remains available for a future headless frontend or mobile app.
+> **Architecture choice — headless.** The Rails app owns commerce logic, data, and the
+> admin, exposing the **Spree Storefront API v3**. The customer-facing UI is a separate
+> Next.js app (the official [`spree/storefront`](https://github.com/spree/storefront),
+> vendored into `frontend/`) consuming that API with a publishable key. The two deploy
+> independently, and the same API can serve future mobile apps. Storefront theme is
+> **black & white**.
 
 ## Technology stack
 
@@ -26,11 +29,11 @@ commerce_tool/
 |------------------|-------------------------------------------------------------------|
 | Language/Runtime | Ruby 3.4.8                                                         |
 | Framework        | Rails 7.2.3                                                        |
-| Commerce engine  | Spree Commerce 5 (storefront, admin, core, API v2)                |
+| Commerce engine  | Spree Commerce 5.4 (admin, core, Storefront API v3)               |
 | Database         | PostgreSQL 16                                                      |
 | Cache / queue    | Redis 7                                                            |
 | Background jobs  | Sidekiq                                                            |
-| Storefront UI    | Hotwire (Turbo + Stimulus) + Tailwind CSS                         |
+| Storefront UI    | Next.js 16 + React 19 + TypeScript + Tailwind CSS 4 (`@spree/sdk`) |
 | Object storage   | AWS S3 (Active Storage)                                            |
 | Payments         | Stripe + Razorpay                                                  |
 | Email            | SendGrid / AWS SES (Action Mailer)                                |
@@ -40,18 +43,26 @@ commerce_tool/
 ## Quick start (local, with Docker)
 
 ```bash
-cp .env.example .env          # fill in secrets
-docker compose up --build     # web on http://localhost:3000
+cp .env.example .env          # set SECRET_KEY_BASE + SPREE_PUBLISHABLE_KEY
+docker compose up --build     # backend :3000 (admin /admin) · storefront :3001
 ```
 
 ## Quick start (local, native)
 
 ```bash
+# 1) Backend — Rails + Spree API/admin
 cd backend
 bundle install
-bin/rails db:setup            # create, migrate, seed (incl. sample store + admin)
-bin/rails server              # http://localhost:3000  (admin at /admin)
-bundle exec sidekiq           # in a second terminal
+bin/rails db:setup                  # create, migrate, seed (store, sample data, roles, API key)
+bin/rails server                    # http://localhost:3000  (admin at /admin)
+bundle exec sidekiq -C config/sidekiq.yml   # second terminal — background jobs
+bin/rails storefront:publishable_key        # prints SPREE_API_URL + SPREE_PUBLISHABLE_KEY
+
+# 2) Frontend — Next.js storefront
+cd ../frontend
+npm install
+cp .env.local.example .env.local    # paste SPREE_API_URL + SPREE_PUBLISHABLE_KEY
+npm run dev                         # http://localhost:3001
 ```
 
 See [`docs/local-development.md`](docs/local-development.md) for full setup, and
@@ -61,6 +72,7 @@ See [`docs/local-development.md`](docs/local-development.md) for full setup, and
 
 - [Architecture & design decisions](docs/architecture.md)
 - [Database schema & ERD](docs/database-erd.md)
+- [Authentication flow](docs/authentication.md)
 - [Local development setup](docs/local-development.md)
 - [Deployment strategy (AWS)](docs/deployment.md)
 - [Security checklist](docs/security-checklist.md)
