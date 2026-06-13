@@ -35,7 +35,7 @@ gem "razorpay", "~> 3.2"           # Razorpay SDK for the custom Razorpay paymen
 # controllers do not load under spree_storefront/spree_admin. Auth is wired via the
 # native spree:authentication:devise / spree:storefront:devise / spree:admin:devise
 # generators plus app/models/spree/user.rb.
-gem "devise", "~> 4.9"
+gem "devise", "~> 5.0"
 
 # ---- Background processing ----
 gem "sidekiq", "~> 7.3"            # Async jobs backed by Redis (emails, reports, sync)
