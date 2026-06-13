@@ -25,6 +25,12 @@ module CommerceTool
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     config.autoload_lib(ignore: %w[assets tasks])
 
+    # Rate limiting / abuse protection (configured in initializers/rack_attack.rb).
+    config.middleware.use Rack::Attack
+
+    # Generate/propagate a request id for log + Sentry correlation.
+    config.log_tags = [:request_id]
+
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files

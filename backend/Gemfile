@@ -36,6 +36,15 @@ gem "devise", "~> 4.9"
 # ---- Background processing ----
 gem "sidekiq", "~> 7.3"            # Async jobs backed by Redis (emails, reports, sync)
 
+# ---- Observability, security & operability ----
+gem "lograge"                      # Structured single-line request logs (JSON in prod)
+gem "sentry-ruby"                  # Error & performance monitoring
+gem "sentry-rails"
+gem "sentry-sidekiq"
+gem "rack-attack"                  # Rate limiting / throttling at the Rack layer
+gem "rack-cors"                    # CORS for the headless Next.js storefront
+gem "secure_headers"               # Hardened security response headers (CSP, HSTS, etc.)
+
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
@@ -48,6 +57,14 @@ gem "image_processing", "~> 1.2"
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
+
+  # Load ENV vars from .env (12-factor config in local dev/test)
+  gem "dotenv-rails"
+
+  # RSpec test suite + fixtures replacement + fake data
+  gem "rspec-rails", "~> 7.1"
+  gem "factory_bot_rails"
+  gem "faker"
 
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false
