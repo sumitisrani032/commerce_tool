@@ -22,10 +22,16 @@ gem "redis", ">= 4.0.1"
 
 # ---- Spree Commerce 5 (engine + storefront + admin + transactional emails) ----
 gem "spree", "~> 5.4"
-gem "spree_storefront", "~> 5.4"   # Hotwire/Tailwind server-rendered storefront
+gem "spree_storefront", "~> 5.4"   # Hotwire/Tailwind server-rendered storefront (Storefront API source)
 gem "spree_admin", "~> 5.4"        # Admin dashboard
 gem "spree_emails", "~> 5.4"       # Transactional emails (order confirmation, etc.)
-gem "spree_auth_devise", "~> 4.6"  # Devise-based authentication for users & admins
+
+# Native Spree 5.4 Devise authentication (scope :user). We intentionally do NOT use
+# spree_auth_devise: it targets the legacy spree_frontend/spree_backend stack and its
+# controllers do not load under spree_storefront/spree_admin. Auth is wired via the
+# native spree:authentication:devise / spree:storefront:devise / spree:admin:devise
+# generators plus app/models/spree/user.rb.
+gem "devise", "~> 4.9"
 
 # ---- Background processing ----
 gem "sidekiq", "~> 7.3"            # Async jobs backed by Redis (emails, reports, sync)
