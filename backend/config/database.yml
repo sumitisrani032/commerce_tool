@@ -20,3 +20,10 @@ development:
 test:
   <<: *default
   database: <%= ENV.fetch("TEST_DATABASE_NAME", "commerce_tool_test") %>
+
+# Production reads DATABASE_URL (AWS RDS / Docker Compose). The default values
+# above act only as fallbacks; in production always provide DATABASE_URL.
+production:
+  <<: *default
+  database: <%= ENV.fetch("DATABASE_NAME", "commerce_tool_production") %>
+  url: <%= ENV["DATABASE_URL"] %>
