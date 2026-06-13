@@ -1,0 +1,21 @@
+# ---- Monorepo root ignores ----
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+!*.env.example
+
+# OS / editor noise
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Docker volumes / local data
+/.data/
+/tmp/
+
+# Backend artifacts are ignored via backend/.gitignore
