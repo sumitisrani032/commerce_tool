@@ -18,7 +18,7 @@
     "e2e:down": "docker compose -f e2e-backend/docker-compose.yml down -v"
   },
   "dependencies": {
-    "@adyen/adyen-web": "^6.33.0",
+    "@adyen/adyen-web": "^6.39.0",
     "@next/third-parties": "^16.1.6",
     "@paypal/react-paypal-js": "^9.1.1",
     "@sentry/nextjs": "^10.38.0",
