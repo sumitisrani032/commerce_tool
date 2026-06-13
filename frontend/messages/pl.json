@@ -235,6 +235,8 @@
     "confirmingPayment": "Potwierdzanie płatności...",
     "selectPaymentMethod": "Proszę wybrać metodę płatności.",
     "manualPaymentInfo": "Otrzymasz instrukcje płatności po złożeniu zamówienia.",
+    "secureCheckout": "Bezpieczna realizacja zakupu",
+    "razorpayRedirectInfo": "Otworzy się bezpieczne okno Razorpay, aby dokończyć płatność.",
     "failedToCreatePayment": "Nie udało się utworzyć płatności. Spróbuj ponownie.",
     "placeOrder": "Złóż zamówienie",
     "noPaymentRequired": "Płatność nie jest wymagana — zamówienie jest w pełni pokryte.",

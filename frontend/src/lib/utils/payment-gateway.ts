@@ -49,7 +49,20 @@ const GATEWAY_TYPE_MAP: Record<string, GatewayId> = {
   razorpay: "razorpay",
   "SpreeRazorpayCheckout::Gateway": "razorpay",
   "Spree::Gateway::RazorpayGateway": "razorpay",
+  // Razorpay (this app's custom non-session payment method — see backend
+  // app/models/spree/payment_method/razorpay.rb). Driven client-side via
+  // Razorpay Checkout + the custom /carts/:id/razorpay/{order,confirm} endpoints.
+  "Spree::PaymentMethod::Razorpay": "razorpay",
 };
+
+/**
+ * Razorpay here is NOT a Spree PaymentSession gateway (session_required=false);
+ * it uses a bespoke client flow. The checkout special-cases it so it doesn't
+ * fall through to the generic "manual payment" branch.
+ */
+export function isRazorpayMethod(paymentMethodType: string): boolean {
+  return resolveGatewayId(paymentMethodType) === "razorpay";
+}
 
 /**
  * Resolve a Spree PaymentMethod.type to a frontend gateway identifier.

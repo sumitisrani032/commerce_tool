@@ -43,6 +43,10 @@ import {
   createDirectPayment,
 } from "@/lib/data/payment";
 import {
+  confirmRazorpayPayment,
+  createRazorpayOrder,
+} from "@/lib/data/razorpay";
+import {
   type AddressFormData,
   addressToFormData,
   formDataToAddress,
@@ -50,7 +54,11 @@ import {
 } from "@/lib/utils/address";
 import { getCardIconType, getCardLabel } from "@/lib/utils/credit-card";
 import { extractBasePath } from "@/lib/utils/path";
-import { resolveGatewayId } from "@/lib/utils/payment-gateway";
+import {
+  isRazorpayMethod,
+  resolveGatewayId,
+} from "@/lib/utils/payment-gateway";
+import { openRazorpayCheckout } from "@/lib/utils/razorpay";
 
 export type PaymentCompleteResult =
   | { type: "session"; sessionId: string; sessionResult?: string }
@@ -436,6 +444,62 @@ export function PaymentSection({
     ],
   );
 
+  // ── Razorpay (custom non-session flow) ──────────────────────────────
+  // Create a Razorpay order, open the hosted Checkout modal, verify the signed
+  // result server-side, then complete the order. Billing address is updated by
+  // the caller before this runs.
+  const runRazorpayFlow = useCallback(async (): Promise<{ error?: string }> => {
+    const orderRes = await createRazorpayOrder(cart.id);
+    if (!orderRes.success) {
+      setGatewayError(orderRes.error);
+      setProcessing(false);
+      return { error: orderRes.error };
+    }
+
+    const addr = cart.shipping_address;
+    const result = await openRazorpayCheckout({
+      keyId: orderRes.key_id,
+      razorpayOrderId: orderRes.razorpay_order_id,
+      amount: orderRes.amount,
+      currency: orderRes.currency,
+      name: t("secureCheckout"),
+      description: `#${orderRes.order_number}`,
+      prefill: {
+        name: addr?.full_name || undefined,
+        email: cart.email || undefined,
+        contact: addr?.phone || undefined,
+      },
+    });
+
+    if (result.status === "dismissed") {
+      // Shopper closed the modal — not an error, just stop processing.
+      setProcessing(false);
+      return {};
+    }
+    if (result.status === "error") {
+      setGatewayError(result.error);
+      setProcessing(false);
+      return { error: result.error };
+    }
+
+    const confirmRes = await confirmRazorpayPayment(cart.id, result.data);
+    if (!confirmRes.success) {
+      setGatewayError(confirmRes.error);
+      setProcessing(false);
+      return { error: confirmRes.error };
+    }
+
+    await onPaymentComplete({ type: "direct" });
+    return {};
+  }, [
+    cart.id,
+    cart.shipping_address,
+    cart.email,
+    onPaymentComplete,
+    setProcessing,
+    t,
+  ]);
+
   // ── Submit ──────────────────────────────────────────────────────────
   useImperativeHandle(
     ref,
@@ -562,6 +626,11 @@ export function PaymentSection({
               return {};
             }
 
+            // Razorpay: bespoke client flow (hosted modal + signature verify).
+            if (isRazorpayMethod(selectedMethod.type)) {
+              return await runRazorpayFlow();
+            }
+
             // Direct payment flow (Check, Cash on Delivery, etc.)
             const paymentResult = await createDirectPayment(
               cart.id,
@@ -599,6 +668,7 @@ export function PaymentSection({
       onPaymentComplete,
       cart.id,
       setProcessing,
+      runRazorpayFlow,
       t,
     ],
   );
@@ -919,7 +989,9 @@ export function PaymentSection({
                         </p>
                       )}
                       <p className="text-sm text-gray-500">
-                        {t("manualPaymentInfo")}
+                        {isRazorpayMethod(pm.type)
+                          ? t("razorpayRedirectInfo")
+                          : t("manualPaymentInfo")}
                       </p>
                     </div>
                   )}
