@@ -702,7 +702,7 @@ export function PaymentSection({
               {hasMultipleMethods && (
                 <label
                   className={`flex items-center gap-3 px-4 py-3.5 cursor-pointer transition-colors ${
-                    isSelected ? "bg-blue-50" : "bg-white hover:bg-gray-50"
+                    isSelected ? "bg-gray-100" : "bg-white hover:bg-gray-50"
                   } ${index > 0 ? "border-t" : ""}`}
                 >
                   <RadioGroupItem value={pm.id} />
@@ -714,7 +714,7 @@ export function PaymentSection({
 
               {/* Single method header (no radio, like current behavior) */}
               {!hasMultipleMethods && (
-                <div className="flex items-center justify-between px-4 py-3.5 bg-blue-50">
+                <div className="flex items-center justify-between px-4 py-3.5 bg-gray-100">
                   <div className="flex items-center gap-3">
                     <RadioGroupItem value={pm.id} />
                     <span className="text-sm font-medium text-gray-900">

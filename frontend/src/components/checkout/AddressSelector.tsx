@@ -107,7 +107,7 @@ export function AddressSelector({
               key={address.id}
               className={`flex items-start gap-3 px-4 py-3.5 cursor-pointer transition-colors ${
                 selectedAddressId === address.id
-                  ? "bg-blue-50"
+                  ? "bg-gray-100"
                   : "bg-white hover:bg-gray-50"
               } ${index > 0 ? "border-t" : ""}`}
             >
@@ -145,7 +145,7 @@ export function AddressSelector({
           <label
             className={`flex items-center gap-3 px-4 py-3.5 cursor-pointer border-t transition-colors ${
               selectedAddressId === "new"
-                ? "bg-blue-50"
+                ? "bg-gray-100"
                 : "bg-white hover:bg-gray-50"
             }`}
           >
