@@ -95,12 +95,15 @@ Rails.application.config.after_initialize do
   Spree.permissions.assign(:default, [Spree::PermissionSets::DefaultCustomer])
   Spree.permissions.assign(:admin, [Spree::PermissionSets::SuperUser])
 
-  # Example: Create a custom role with specific permissions
-  # Spree.permissions.assign(:customer_service, [
-  #   Spree::PermissionSets::DashboardDisplay,
-  #   Spree::PermissionSets::OrderManagement,
-  #   Spree::PermissionSets::UserDisplay
-  # ])
+  # Customer-service role (RBAC): can view the dashboard, manage orders, and
+  # look up customers/products — but cannot change config, promotions, or roles.
+  Spree.permissions.assign(:customer_service, [
+    Spree::PermissionSets::DashboardDisplay,
+    Spree::PermissionSets::OrderManagement,
+    Spree::PermissionSets::UserDisplay,
+    Spree::PermissionSets::ProductDisplay,
+    Spree::PermissionSets::StockDisplay
+  ])
   #
   # Available permission sets:
   # - Spree::PermissionSets::SuperUser (full admin access)

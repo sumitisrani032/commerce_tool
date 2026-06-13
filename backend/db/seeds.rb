@@ -9,3 +9,10 @@
 #   end
 
 Spree::Core::Engine.load_seed if defined?(Spree::Core)
+
+# RBAC roles. :admin (SuperUser) and :default (customer) ship with Spree; we add
+# :customer_service (scoped staff access — see config/initializers/spree.rb).
+# Assign to a user with: user.spree_roles << Spree::Role.find_by(name: "customer_service")
+%w[admin customer_service].each do |role_name|
+  Spree::Role.where(name: role_name).first_or_create!
+end

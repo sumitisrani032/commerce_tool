@@ -48,6 +48,7 @@ gem "sentry-sidekiq"
 gem "rack-attack"                  # Rate limiting / throttling at the Rack layer
 gem "rack-cors"                    # CORS for the headless Next.js storefront
 gem "secure_headers"               # Hardened security response headers (CSP, HSTS, etc.)
+gem "paper_trail"                  # Audit trail: who changed which record, and how
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
