@@ -25,21 +25,22 @@ end
 # Spree.queues.stock_location_stock_items = :default
 # Spree.queues.coupon_codes = :default
 
-# Use a CDN host for images, eg. Cloudfront
-# This is used in the frontend to generate absolute URLs to images
-# Default is nil and your application host will be used
-# Spree.cdn_host = 'cdn.example.com'
+# Use a CDN host for images, eg. Cloudfront. Used to generate absolute image
+# URLs (consumed by the headless storefront + Storefront API).
+Spree.cdn_host = ENV["AWS_CLOUDFRONT_HOST"] if ENV["AWS_CLOUDFRONT_HOST"].present?
 
 # Multi-store setup
 # You need to set a wildcard `root_domain` on the store to enable multi-store setup
 # all new stores will be created in a subdomain of the root domain, eg. store1.lvh.me, store2.lvh.me, etc.
 # Spree.root_domain = ENV.fetch('SPREE_ROOT_DOMAIN', 'lvh.me')
 
-# Use a different service for storage (S3, google, etc)
-# unless Rails.env.test?
-#   Spree.private_storage_service_name = :amazon_public # public assets, such as product images
-#   Spree.public_storage_service_name = :amazon_private # private assets, such as invoices, etc
-# end
+# Route Spree's asset storage to S3 when configured. Public assets (product
+# images) go to the CloudFront-fronted public bucket; private assets (invoices,
+# digital downloads, exports) go to the non-public bucket with signed URLs.
+if ENV["AWS_S3_BUCKET"].present?
+  Spree.public_storage_service_name = :amazon
+  Spree.private_storage_service_name = :amazon_private
+end
 
 # Configure Spree Dependencies
 #
