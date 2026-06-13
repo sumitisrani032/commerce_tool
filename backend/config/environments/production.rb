@@ -67,12 +67,21 @@ Rails.application.configure do
   # want to log everything, set the level to "debug".
   config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "info")
 
-  # Use a different cache store in production.
-  # config.cache_store = :mem_cache_store
+  # Redis-backed cache store (fragment caching, API response caching, rack-attack
+  # throttles). Shared across all web/worker processes.
+  config.cache_store = :redis_cache_store, {
+    url: ENV.fetch("REDIS_CACHE_URL") { ENV.fetch("REDIS_URL", "redis://localhost:6379/1") },
+    namespace: "commerce_tool:cache",
+    expires_in: 1.day,
+    error_handler: ->(method:, returning:, exception:) {
+      Sentry.capture_exception(exception, level: :warning) if defined?(Sentry)
+    },
+    pool: { size: ENV.fetch("RAILS_MAX_THREADS", 5).to_i, timeout: 5 }
+  }
 
-  # Use a real queuing backend for Active Job (and separate queues per environment).
-  # config.active_job.queue_adapter = :resque
-  # config.active_job.queue_name_prefix = "commerce_tool_production"
+  # Sidekiq for all Active Job work (Spree emails, exports, imports, webhooks,
+  # plus our inventory-sync and reporting jobs).
+  config.active_job.queue_adapter = :sidekiq
 
   # Disable caching for Action Mailer templates even if Action Controller
   # caching is enabled.

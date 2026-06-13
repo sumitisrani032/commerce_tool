@@ -1,0 +1,20 @@
+# Sidekiq process configuration. Queues are listed highest-priority first; the
+# weight (number in parens) controls how often each is polled relative to others.
+#
+# Spree enqueues into named queues (mailers, spree_*). We add inventory + reports.
+:concurrency: <%= ENV.fetch("SIDEKIQ_CONCURRENCY", 10) %>
+:max_retries: 10
+:timeout: 25
+
+:queues:
+  - [critical, 4]
+  - [mailers, 3]
+  - [default, 2]
+  - [webhooks, 2]
+  - [spree_webhooks, 2]
+  - [spree_payment_webhooks, 2]
+  - [inventory, 2]
+  - [imports, 1]
+  - [exports, 1]
+  - [reports, 1]
+  - [low, 1]

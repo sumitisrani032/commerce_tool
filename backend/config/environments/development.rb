@@ -34,6 +34,10 @@ Rails.application.configure do
   # Store uploaded files on the local file system (see config/storage.yml for options).
   config.active_storage.service = :local
 
+  # Route background jobs through Sidekiq locally too (matches docker-compose and
+  # production), so behaviour is consistent. Requires Redis + a running worker.
+  config.active_job.queue_adapter = ENV.fetch("ACTIVE_JOB_ADAPTER", "sidekiq").to_sym
+
   # Don't care if the mailer can't send.
   config.action_mailer.raise_delivery_errors = false
 
