@@ -77,6 +77,24 @@ services:
     <<: *backend
     command: ["bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml"]
 
+  # Headless Next.js storefront (separate app under frontend/). Talks to the
+  # backend over the internal network; SPREE_PUBLISHABLE_KEY comes from .env
+  # (generate it with: docker compose run --rm web bin/rails storefront:publishable_key).
+  storefront:
+    build:
+      context: ./frontend
+      args:
+        SPREE_API_URL: http://web:3000
+        SPREE_PUBLISHABLE_KEY: ${SPREE_PUBLISHABLE_KEY:?set SPREE_PUBLISHABLE_KEY in .env}
+    environment:
+      SPREE_API_URL: http://web:3000
+      SPREE_PUBLISHABLE_KEY: ${SPREE_PUBLISHABLE_KEY}
+      NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY:-}
+    ports:
+      - "3001:3001"
+    depends_on:
+      - web
+
 volumes:
   pg_data:
   redis_data:
