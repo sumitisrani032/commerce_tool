@@ -23,7 +23,7 @@ gem "redis", ">= 4.0.1"
 # ---- Spree Commerce 5 (engine + storefront + admin + transactional emails) ----
 gem "spree", "~> 5.4"
 gem "spree_storefront", "~> 5.4"   # Hotwire/Tailwind server-rendered storefront (Storefront API source)
-gem "spree_admin", "~> 5.4"        # Admin dashboard
+gem "spree_admin", "~> 5.5"        # Admin dashboard
 gem "spree_emails", "~> 5.4"       # Transactional emails (order confirmation, etc.)
 
 # ---- Payments ----
